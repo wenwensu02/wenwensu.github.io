@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家庭温馨小站</title>
+  <meta name="description" content="记录家庭生活的温馨瞬间">
+  <meta name="keywords" content="家庭,生活,温馨,记录">
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 自定义样式 -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#F5EFE7] text-[#2C3639]">
+  <!-- 导航栏 -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full bg-white bg-opacity-90 backdrop-blur-sm z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <a href="#" class="text-xl font-semibold text-[#D8C4B6]">家庭小站</a>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#about" class="text-gray-700 hover:text-[#D8C4B6] transition-colors">关于我们</a>
+          <a href="#gallery" class="text-gray-700 hover:text-[#D8C4B6] transition-colors">生活瞬间</a>
+          <a href="#contact" class="text-gray-700 hover:text-[#D8C4B6] transition-colors">联系方式</a>
+          <a href="#timeline" class="text-gray-700 hover:text-[#D8C4B6] transition-colors">成长历程</a>
+          <a href="#message" class="text-gray-700 hover:text-[#D8C4B6] transition-colors">家庭寄语</a>
+        </div>
+        <div class="md:hidden flex items-center">
+          <button id="mobile-menu-button" class="text-gray-700 hover:text-[#D8C4B6]">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-[#D8C4B6] transition-colors">关于我们</a>
+        <a href="#gallery" class="block px-3 py-2 text-gray-700 hover:text-[#D8C4B6] transition-colors">生活瞬间</a>
+        <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-[#D8C4B6] transition-colors">联系方式</a>
+        <a href="#timeline" class="block px-3 py-2 text-gray-700 hover:text-[#D8C4B6] transition-colors">成长历程</a>
+        <a href="#message" class="block px-3 py-2 text-gray-700 hover:text-[#D8C4B6] transition-colors">家庭寄语</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner模块 -->
+  <section id="banner" class="relative h-[500px] md:h-[600px] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-[#F5EFE7] opacity-80"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#F5EFE7] opacity-70"></div>
+    <div id="banner-bg" class="absolute inset-0 bg-cover bg-center transition-opacity duration-500 cursor-pointer hover:opacity-30" style="background-image: url('./photos/banner.jpg'); opacity: 0.4;">
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 bg-black bg-opacity-30">
+            <p class="text-white text-lg font-semibold">点击上传照片</p>
+          </div>
+        </div>
+    <div class="relative z-10 text-center px-4">
+      <h1 id="banner-title" class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-[#2C3639]">家庭的温馨小站</h1>
+      <p id="banner-subtitle" class="text-xl md:text-2xl text-[#4A5568] mb-8">用心记录，温暖生活</p>
+      <a href="#gallery" class="inline-block animate-bounce">
+        <i class="fa fa-angle-down text-3xl text-[#D8C4B6]"></i>
+      </a>
+    </div>
+  </section>
+  
+  <!-- 照片上传指南 -->
+  <div class="max-w-7xl mx-auto px-4 py-8 text-center text-gray-600 bg-white rounded-lg shadow-sm mb-12">
+    <h3 class="text-xl font-semibold mb-4 text-[#D8C4B6]">📷 照片上传指南</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+      <div>
+        <h4 class="font-medium mb-2">基础照片（必传）</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>将 Banner 背景照片重命名为 <code>banner.jpg</code> 放入 <code>./photos/</code> 文件夹</li>
+          <li>将家庭合照重命名为 <code>family.jpg</code> 放入 <code>./photos/</code> 文件夹</li>
+          <li>将微信二维码重命名为 <code>qrcode.jpg</code> 放入 <code>./photos/</code> 文件夹</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-medium mb-2">生活瞬间照片</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>将照片重命名为 <code>photo1.jpg</code>、<code>photo2.jpg</code>... 放入 <code>./photos/</code> 文件夹</li>
+          <li>打开 <code>photo-config.json</code> 文件，按格式添加照片路径和描述</li>
+          <li>保存文件后刷新页面，即可看到新照片</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-6 text-sm">💡 提示：照片格式支持 JPG/PNG/WebP，单张大小建议不超过 2MB，系统会自动优化显示</p>
+  </div>
+
+  <!-- 关于我们模块 -->
+  <section id="about" class="py-16 md:py-24 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">关于我们</h2>
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="w-full md:w-1/3">
+          <div class="relative cursor-pointer group">
+            <img id="family-photo" src="./photos/family.jpg" alt="家庭合照" class="w-full h-auto rounded-lg shadow-lg transition-opacity duration-500" loading="lazy">
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black bg-opacity-30 rounded-lg">
+              <p class="text-white text-lg font-semibold">点击上传照片</p>
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-2/3">
+          <h3 id="family-name" class="text-2xl md:text-3xl font-semibold mb-4 text-[#D8C4B6]">幸福家庭</h3>
+          <div id="family-members" class="space-y-4 mb-8">
+            <!-- 家庭成员信息将通过JavaScript动态加载 -->
+          </div>
+          <p id="family-motto" class="text-lg text-gray-700 leading-relaxed">
+            我们是一个充满爱与温馨的家庭，珍惜每一个相聚的时刻，用心经营着属于我们的幸福生活。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活瞬间模块 -->
+  <section id="gallery" class="py-16 md:py-24 px-4 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">生活瞬间</h2>
+      
+      <!-- 分类导航 -->
+      <div class="mb-10">
+        <div class="flex flex-wrap justify-center gap-4">
+          <button class="gallery-category-btn active px-6 py-2 rounded-full bg-[#D8C4B6] text-white font-medium hover:bg-[#C8B09E] transition-colors" data-category="all">
+            全部
+          </button>
+          <button class="gallery-category-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300 transition-colors" data-category="family">
+            全家福
+          </button>
+          <button class="gallery-category-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300 transition-colors" data-category="parenting">
+            亲子时光
+          </button>
+          <button class="gallery-category-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300 transition-colors" data-category="travel">
+            旅行足迹
+          </button>
+          <button class="gallery-category-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300 transition-colors" data-category="celebration">
+            节日庆祝
+          </button>
+        </div>
+      </div>
+      
+      <!-- 上传按钮 -->
+      <div class="mb-8 text-center">
+        <button id="upload-to-category" class="px-8 py-3 rounded-full bg-[#D8C4B6] text-white font-medium hover:bg-[#C8B09E] transition-colors inline-flex items-center gap-2">
+          <i class="fa fa-cloud-upload"></i>
+          <span>上传照片到当前分类</span>
+        </button>
+      </div>
+      
+      <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 相册图片将通过JavaScript动态加载 -->
+      </div>
+      <!-- 回到顶部按钮 -->
+      <div id="back-to-top" class="fixed bottom-8 right-8 bg-[#D8C4B6] text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-[#C8B09E]">
+        <i class="fa fa-arrow-up text-xl"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 家庭简介模块 -->
+  <section class="py-16 md:py-24 px-4 bg-[#F5EFE7]">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-[#2C3639]">家庭简介</h2>
+      <div class="bg-white rounded-xl shadow-lg p-8 md:p-12 lg:p-16 transform hover:shadow-xl transition-shadow duration-300">
+        <div class="space-y-10">
+          <div>
+            <p class="text-gray-700 text-lg md:text-xl leading-relaxed font-light tracking-wide">
+              我们是一个充满爱与温馨的家庭，珍惜每一个相聚的时刻，用心经营着属于我们的幸福生活。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-4 text-[#D8C4B6]">家庭成员</h3>
+            <p class="text-gray-700 text-lg leading-relaxed font-light">
+              爸爸、妈妈、小宝
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-4 text-[#D8C4B6]">家庭理念</h3>
+            <div class="flex flex-wrap justify-center gap-4 mt-4">
+              <span class="px-6 py-2 bg-[#F5EFE7] text-[#2C3639] rounded-full font-medium">团结</span>
+              <span class="px-6 py-2 bg-[#F5EFE7] text-[#2C3639] rounded-full font-medium">包容</span>
+              <span class="px-6 py-2 bg-[#F5EFE7] text-[#2C3639] rounded-full font-medium">感恩</span>
+              <span class="px-6 py-2 bg-[#F5EFE7] text-[#2C3639] rounded-full font-medium">进取</span>
+            </div>
+          </div>
+          <div class="mt-12 border-t border-gray-200 pt-10">
+            <h3 class="text-xl font-semibold mb-6 text-[#D8C4B6]">家庭寄语</h3>
+            <blockquote class="text-xl md:text-2xl italic text-gray-600 leading-relaxed font-light px-8">
+              "家是爱的港湾，是心灵的归宿。无论风雨，我们都将携手同行，共同创造更多美好的回忆。"
+            </blockquote>
+            <p class="mt-6 text-gray-500 font-medium">— 全家人</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系方式模块 -->
+  <section id="contact" class="py-16 md:py-24 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">联系方式</h2>
+      <div class="bg-white rounded-xl shadow-lg p-8 max-w-3xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <div class="w-full md:w-1/3">
+            <div class="relative cursor-pointer group">
+              <img id="qrcode" src="./photos/qrcode.jpg" alt="微信二维码" class="w-full h-auto rounded-lg transition-opacity duration-500" loading="lazy">
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black bg-opacity-30 rounded-lg">
+                <p class="text-white text-lg font-semibold">点击上传照片</p>
+              </div>
+            </div>
+            <p class="text-center mt-2 text-sm text-gray-600">微信二维码</p>
+          </div>
+          <div class="w-full md:w-2/3">
+            <div id="contact-info" class="space-y-4">
+              <!-- 联系方式将通过JavaScript动态加载 -->
+            </div>
+            <div id="social-links" class="mt-8 flex space-x-6">
+              <!-- 社交账号链接将通过JavaScript动态加载 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-[#2C3639] text-white py-8 px-4">
+    <div class="max-w-7xl mx-auto text-center">
+      <p>&copy; 2026 家庭温馨小站. 保留所有权利.</p>
+    </div>
+  </footer>
+
+  <!-- 图片预览模态框 -->
+  <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden flex items-center justify-center">
+    <button id="close-modal" class="absolute top-8 right-8 text-white text-2xl hover:text-gray-300 transition-colors">
+      <i class="fa fa-times"></i>
+    </button>
+    <button id="prev-image" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-4xl hover:text-gray-300 transition-colors">
+      <i class="fa fa-angle-left"></i>
+    </button>
+    <div class="max-w-5xl max-h-[85vh] mx-4 flex flex-col items-center">
+      <div class="relative w-full max-h-[80vh] overflow-hidden">
+        <img id="modal-image" src="" alt="预览图片" class="w-full h-auto max-h-[80vh] object-contain transition-transform duration-300">
+      </div>
+      <div class="mt-4 text-white text-center">
+        <p id="modal-caption" class="text-lg"></p>
+        <p id="modal-counter" class="text-sm text-gray-400 mt-2">1/8</p>
+      </div>
+    </div>
+    <button id="next-image" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-4xl hover:text-gray-300 transition-colors">
+      <i class="fa fa-angle-right"></i>
+    </button>
+  </div>
+
+  <!-- 主脚本 -->
+  <script src="script.js"></script>
+</body>
+</html>
